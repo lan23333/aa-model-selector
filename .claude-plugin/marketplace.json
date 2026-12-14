@@ -1,0 +1,15 @@
+{
+  "name": "aa-tools",
+  "metadata": { "description": "Task-specific model and effort recommendations from Artificial Analysis data." },
+  "owner": {
+    "name": "AA Model Selector"
+  },
+  "plugins": [
+    {
+      "name": "aa-model-selector",
+      "source": "./plugins/aa-model-selector",
+      "description": "Choose a model and reasoning effort for your task using Artificial Analysis benchmarks and account availability.",
+      "version": "1.0.0"
+    }
+  ]
+}

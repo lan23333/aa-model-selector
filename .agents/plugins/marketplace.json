@@ -1,0 +1,20 @@
+{
+  "name": "aa-tools",
+  "interface": {
+    "displayName": "AA Tools"
+  },
+  "plugins": [
+    {
+      "name": "aa-model-selector",
+      "source": {
+        "source": "local",
+        "path": "./plugins/aa-model-selector"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

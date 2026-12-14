@@ -1,0 +1,8 @@
+{
+  "name": "aa-model-selector",
+  "description": "Choose a model and reasoning effort for your task using Artificial Analysis benchmarks and account availability.",
+  "version": "1.0.0",
+  "author": {
+    "name": "AA Model Selector"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "aa-model-selector",
+  "description": "Choose a model and reasoning effort for your task using Artificial Analysis benchmarks and account availability.",
+  "version": "1.0.0",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "AA Model Selector",
+        "shortDescription": "Pick a model and effort for a task",
+        "longDescription": "Choose a model and reasoning effort for your task using Artificial Analysis benchmarks and account availability.",
+        "category": "Developer Tools",
+        "defaultPrompt": [
+          "Pick a model for debugging an intermittent test failure.",
+          "Which effort should I use for routine coding?"
+        ]
+      }
+    }
+  }
+}

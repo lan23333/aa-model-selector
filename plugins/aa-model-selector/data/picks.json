@@ -1,0 +1,16 @@
+{
+  "search":       { "task": "Search, known commands, small edits", "codex": "gpt-6-luna medium", "claude": "haiku low" },
+  "read":         { "task": "Read and summarize logs or documents", "codex": "gpt-6-luna high", "claude": "haiku medium" },
+  "tools":        { "task": "Multi-step tool work", "codex": "gpt-6.2-sol medium", "claude": "sonnet medium" },
+  "script":       { "task": "Simple scripts with clear tests", "codex": "gpt-6.2-sol medium", "claude": "sonnet high" },
+  "code":         { "task": "Routine coding and tests", "codex": "gpt-6.2-sol medium", "claude": "opus medium" },
+  "implement":    { "task": "Complex implementation", "codex": "gpt-6.3-astra medium", "claude": "fable low", "alternate": "opus high" },
+  "debug":        { "task": "Investigate an unknown failure", "codex": "gpt-6.3-astra high", "claude": "fable low", "alternate": "opus high" },
+  "research":     { "task": "Research and verify facts", "codex": "gpt-6.3-astra medium", "claude": "fable low", "alternate": "opus low" },
+  "draft":        { "task": "Draft text", "codex": "gpt-6.2-sol medium", "claude": "haiku max" },
+  "final":        { "task": "Review a final document", "codex": "gpt-6.3-astra high", "claude": "opus xhigh" },
+  "architecture": { "task": "Architecture or hard algorithms", "codex": "gpt-6.3-astra xhigh", "claude": "fable high", "alternate": "opus xhigh" },
+  "visual":       { "task": "Review images", "codex": "gpt-6.3-astra medium", "claude": "fable low", "alternate": "opus medium" },
+  "terminal":     { "task": "Hard terminal work after a failed attempt", "codex": "gpt-6.3-astra max", "claude": "sonnet max" },
+  "unresolved":   { "task": "Difficult unresolved reasoning", "codex": "gpt-6.3-astra max", "claude": "fable max", "alternate": "opus max" }
+}
