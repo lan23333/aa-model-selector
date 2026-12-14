@@ -1,10 +1,27 @@
 # AA Model Selector
 
-One local plugin for Claude Code and ChatGPT Work / Codex. It recommends a model and reasoning effort for 14 task types. The same presets drive the session hook, the pick skill and the offline command. Your current chat and explicit settings stay in place.
+AA Model Selector automatically chooses a model and reasoning effort before a main chat launches an independent subagent. Claude Code and ChatGPT Work / Codex use the same 14 task categories with separate model presets. The parent chat keeps its own settings.
+
+## Automatic selection
+
+1. Install the plugin locally with Node.js 18 or newer on PATH.
+2. In Codex, review **both** AA Model Selector commands in `/hooks` or Settings → Hooks. Recheck after updates. Start a new chat.
+3. Ask the main chat to delegate a task as usual. No pick command is needed. The plugin never starts a subagent on its own.
+
+For example, ask the main chat to use one independent agent to find all references to a function and another to diagnose a flaky test. With the preferred models available, the presets are as follows.
+
+| Delegated work | Codex | Claude Code |
+|---|---|---|
+| Find references | GPT-6 Luna medium | Haiku low |
+| Implement routine changes | GPT-6.2 Sol medium | Opus medium |
+| Diagnose a flaky test | GPT-6.3 Astra high | Fable low |
+| Review system architecture | GPT-6.3 Astra xhigh | Fable high |
+
+The main chat classifies the assignment before dispatch. A local pre-launch hook fills omitted settings for recognized English and Chinese tasks. Explicit choices, custom profiles and full-history forks keep their settings. See [how routing works](plugins/aa-model-selector/README.md) for limits.
 
 ## Install from GitHub
 
-Use a GitHub account with access to `lan23333/aa-model-selector`. Choose the commands for your client.
+Choose the commands for your client.
 
 ### Claude Code
 
@@ -34,7 +51,7 @@ codex plugin marketplace add .
 codex plugin add aa-model-selector@aa-tools
 ```
 
-Start a new session. For ChatGPT Work, restart the desktop client using the same account and look for **AA Tools** in the Plugins Directory. Availability depends on the client and workspace. Review the optional session hook in Codex with `/hooks` or Settings → Hooks. The skills also work independently of the hook. See [OpenAI local marketplaces](https://developers.openai.com/plugins/build/plugins) and [Claude Code plugins](https://code.claude.com/docs/en/plugins).
+For ChatGPT Work, restart the desktop client using the same account and look for **AA Tools** in the Plugins Directory. Automatic selection requires a local client with plugin hook support. Manual skills work independently. See [OpenAI local marketplaces](https://developers.openai.com/plugins/build/plugins) and [Claude Code plugins](https://code.claude.com/docs/en/plugins).
 
 ## Use
 

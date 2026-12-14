@@ -1,14 +1,15 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "aa-model-selector",
-  "description": "Choose a model and reasoning effort for your task using Artificial Analysis benchmarks and account availability.",
-  "version": "1.0.0",
+  "description": "Automatically choose subagent models and reasoning effort using task-specific Artificial Analysis presets.",
+  "version": "1.1.0",
   "extensions": {
     "com.openai": {
+      "hooks": "./hooks/hooks.json",
       "interface": {
         "displayName": "AA Model Selector",
         "shortDescription": "Pick a model and effort for a task",
-        "longDescription": "Choose a model and reasoning effort for your task using Artificial Analysis benchmarks and account availability.",
+        "longDescription": "Automatically choose subagent models and reasoning effort using task-specific Artificial Analysis presets.",
         "category": "Developer Tools",
         "defaultPrompt": [
           "Pick a model for debugging an intermittent test failure.",

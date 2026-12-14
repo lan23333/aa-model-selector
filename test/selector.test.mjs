@@ -12,9 +12,11 @@ const json = file => JSON.parse(readFileSync(join(root, file), 'utf8'));
 
 test('each marketplace resolves the same plugin version and both skills', () => {
   const manifest = json('plugin.json');
+  assert.equal(manifest.extensions['com.openai'].hooks, './hooks/hooks.json');
   assert.equal(json('.claude-plugin/plugin.json').version, manifest.version);
   for (const file of ['.agents/plugins/marketplace.json', '.claude-plugin/marketplace.json']) {
     const [entry] = json('../../' + file).plugins;
+    if (entry.version) assert.equal(entry.version, manifest.version);
     assert.equal(entry.name, manifest.name);
     assert.equal(entry.source.path || entry.source, './plugins/' + manifest.name);
   }
@@ -54,12 +56,15 @@ test('session hook isolates providers, filters hidden models and respects existi
   const dir = mkdtempSync(join(tmpdir(), 'aa-selector-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const run = (host) => execFileSync(process.execPath, [join(root, 'scripts/start.mjs')], {
-    encoding: 'utf8', env: { ...process.env, CODEX_HOME: dir, CLAUDE_CONFIG_DIR: dir,
+    encoding: 'utf8', env: { ...process.env, CODEX_HOME: dir, CLAUDE_CONFIG_DIR: dir, AA_NO_FABLE: '',
       PLUGIN_ROOT: host === 'codex' ? root : '' }
   });
   assert.match(run('claude'), /opus medium/);
   writeFileSync(join(dir, 'CLAUDE.md'), '<!-- model-picks: short form -->');
-  assert.equal(run('claude'), '');
+  const existing = run('claude');
+  assert.match(existing, /before each independently authorized subagent launch/);
+  assert.doesNotMatch(existing, /opus medium/);
+  assert.match(run('codex'), /fork_turns="none"/);
   assert.match(run('codex'), /catalog unavailable/);
   writeFileSync(join(dir, 'models_cache.json'), JSON.stringify({ models:
     ['gpt-6.3-astra', 'gpt-6.2-sol'].map((slug, i) => ({ slug, visibility: i ? 'list' : 'hide',

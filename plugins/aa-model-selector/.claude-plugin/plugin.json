@@ -1,7 +1,7 @@
 {
   "name": "aa-model-selector",
-  "description": "Choose a model and reasoning effort for your task using Artificial Analysis benchmarks and account availability.",
-  "version": "1.0.0",
+  "description": "Automatically choose subagent models and reasoning effort using task-specific Artificial Analysis presets.",
+  "version": "1.1.0",
   "author": {
     "name": "AA Model Selector"
   }

@@ -1,11 +1,15 @@
 ---
 name: pick
-description: Recommend a Claude Code or ChatGPT/Codex model and reasoning effort for a task using Artificial Analysis benchmarks. Use for model choice, cost or speed tradeoffs, and unavailable model fallbacks.
+description: Choose a Claude Code or ChatGPT/Codex subagent model and reasoning effort before an authorized delegation. Also use for manual model recommendations, speed tradeoffs and unavailable model fallbacks.
 ---
 
 # Pick a model
 
-Use the user's requested platform or the current host. Use the Codex column for ChatGPT Work. Respect explicit choices. This skill recommends settings. It does not switch the chat, change user configuration, or authorize delegation.
+Use the user's requested platform or the current host. Use the Codex column for ChatGPT Work. Respect explicit choices. This skill does not switch the main chat, change user configuration, or authorize delegation.
+
+Before an authorized subagent launch, classify that specific assignment using the session table or [presets](../../data/picks.json). Apply its model and effort directly when supported. For independent Codex tasks supply a self-contained message, `fork_turns="none"` where available, `model` and `reasoning_effort`. For a Claude non-fork Agent use `model` and `effort`. Keep full-history forks, explicit choices and custom profiles intact. No manual command or extra model call is needed.
+
+## Manual recommendations
 
 1. Match the work to a task in [the presets](../../data/picks.json). Distinguish routine coding, complex implementation, an unknown failure, an architectural decision and a previously unresolved problem. Reserve max on Codex for difficult tasks after a failed attempt.
 2. If local commands are available, run `node "<plugin root>/scripts/pick.mjs" codex code` with the matching platform and task key. The plugin root is two directories above this file. Omit the task to list all. On Claude pass `--no-fable` if Fable is unavailable. Without a shell, read the table directly. For Claude, `alternate` applies when Fable is unavailable.
