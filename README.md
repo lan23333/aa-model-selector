@@ -2,7 +2,25 @@
 
 One local plugin for Claude Code and ChatGPT Work / Codex. It recommends a model and reasoning effort for 14 task types. The same presets drive the session hook, the pick skill and the offline command. Your current chat and explicit settings stay in place.
 
-## Install from this checkout
+## Install from GitHub
+
+Use a GitHub account with access to `lan23333/aa-model-selector`. Choose the commands for your client.
+
+### Claude Code
+
+```sh
+claude plugin marketplace add lan23333/aa-model-selector
+claude plugin install aa-model-selector@aa-tools --scope user
+```
+
+### Codex and ChatGPT Work
+
+```sh
+codex plugin marketplace add lan23333/aa-model-selector
+codex plugin add aa-model-selector@aa-tools
+```
+
+## Install from a local checkout
 
 Run these commands in the repository root. Use the pair for your client. Keep the checkout available for updates.
 
