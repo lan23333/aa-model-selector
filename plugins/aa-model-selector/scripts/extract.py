@@ -61,6 +61,9 @@ def eval_costs(paths):
 
 
 def read_block(b, known, unknown):
+    # AA changed the capitalization of these chart keys in December 2026.
+    b = b.replace('"frontiercode20":', '"frontierCode20":').replace(
+        '"automationbenchPartialScore":', '"automationBenchPartialScore":')
     r = {"ev": {}}
     for key, lab, mul in TESTS:
         x = num(b, key)

@@ -1,0 +1,7 @@
+{
+  "models": [
+    { "slug": "gpt-6.3-astra", "visibility": "hide", "supported_reasoning_levels": [{ "effort": "high" }] },
+    { "slug": "gpt-6.2-astra", "visibility": "list", "supported_reasoning_levels": [{ "effort": "high" }] },
+    { "slug": "gpt-6.2-sol", "visibility": "list", "supported_reasoning_levels": [{ "effort": "medium" }, { "effort": "high" }] }
+  ]
+}

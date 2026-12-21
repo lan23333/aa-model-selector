@@ -2,6 +2,23 @@
 
 Use Node.js 18 or newer. In Codex, review the two plugin commands in `/hooks` or Settings → Hooks, then open a new session. No global instruction file is required.
 
+## Eco mode
+
+Set `AA_ECO=1` before launching the client. Start a fresh session after changing it. Use `--eco` with `scripts/pick.mjs` for a one-off preview. Eco supplies a task table even if Claude has an existing model-picks marker. Explicit choices still take precedence.
+
+| Delegated task | Codex | Claude Code |
+|---|---|---|
+| Read and summarize | Luna medium | Haiku medium |
+| Multi-step tools | Terra medium | Sonnet medium |
+| Simple scripts | Terra medium | Haiku high |
+| Routine coding | Sol medium | Haiku xhigh |
+| Complex implementation | Astra medium | Opus medium |
+| Debugging | Sol high | Fable low |
+| Drafting | Terra medium | Haiku high |
+| Difficult terminal work | Astra high | Sonnet high |
+
+[Eco overrides](data/eco.json) inherit all omitted fields from [default presets](data/picks.json). Use `AA_NO_FABLE=1` or the Claude CLI option `--no-fable` on the picker for an Opus fallback. The parent plans and reviews changes. Retries remain under the parent's control. No fixed subscription discount or quota measurement is used.
+
 ## Before a subagent starts
 
 `SessionStart` tells the parent to classify each delegated assignment by its deliverable and use the matching preset when the host permits. A Claude global model-picks marker suppresses duplicate rows while keeping the instruction active. The plugin grants no authority to delegate.

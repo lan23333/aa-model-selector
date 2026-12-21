@@ -1,0 +1,10 @@
+{
+  "read":      { "codex": "gpt-6-luna medium" },
+  "tools":     { "codex": "gpt-6.1-terra medium" },
+  "script":    { "codex": "gpt-6.1-terra medium", "claude": "haiku high" },
+  "code":      { "claude": "haiku xhigh" },
+  "implement": { "claude": "opus medium" },
+  "debug":     { "codex": "gpt-6.2-sol high" },
+  "draft":     { "codex": "gpt-6.1-terra medium", "claude": "haiku high" },
+  "terminal":  { "codex": "gpt-6.3-astra high", "claude": "sonnet high" }
+}

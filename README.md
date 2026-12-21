@@ -2,6 +2,17 @@
 
 AA Model Selector automatically chooses a model and reasoning effort before a main chat launches an independent subagent. Claude Code and ChatGPT Work / Codex use the same 14 task categories with separate model presets. The parent chat keeps its own settings.
 
+## Eco mode
+
+Set `AA_ECO=1` in the environment of Claude Code or Codex before starting a session. Unset it or use `AA_ECO=0` for the default presets. Preview a recommendation without changing your session from the repository root.
+
+```sh
+node plugins/aa-model-selector/scripts/pick.mjs codex code --eco
+node plugins/aa-model-selector/scripts/pick.mjs claude implement --eco
+```
+
+The main chat plans and reviews authorized changes. [Eco presets](plugins/aa-model-selector/README.md#eco-mode) apply to independent delegated work. The plugin never starts agents or changes the main model.
+
 ## Automatic selection
 
 1. Install the plugin locally with Node.js 18 or newer on PATH.

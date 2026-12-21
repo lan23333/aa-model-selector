@@ -16,10 +16,16 @@ export function catalog(env = process.env) {
   } catch { return null; }
 }
 
-export function select(host, key, { available = null, noFable = false } = {}) {
+const ecoPicks = load('eco.json');
+
+function preset(key, eco) {
   if (!Object.hasOwn(picks, key)) throw new Error('Unknown task. Choose ' + Object.keys(picks).join(', '));
-  const row = picks[key];
-  if (host === 'claude') return noFable && row.alternate ? row.alternate : row.claude;
+  return eco ? { ...picks[key], ...ecoPicks[key] } : picks[key];
+}
+
+export function select(host, key, { available = null, noFable = false, eco = false } = {}) {
+  const row = preset(key, eco);
+  if (host === 'claude') return noFable && row.claude.startsWith('fable ') && row.alternate ? row.alternate : row.claude;
   if (host !== 'codex') throw new Error('Choose claude or codex.');
   if (!available) return row.codex;
   const [preferred, effort] = row.codex.split(' ');
@@ -32,10 +38,11 @@ export function select(host, key, { available = null, noFable = false } = {}) {
 
 export function recommendations(host, options, keys = Object.keys(picks)) {
   const lines = [];
+  if (options.eco) lines.push('Eco mode. Keep planning and final review in the main chat. For authorized code changes, give the implementer a scoped plan and acceptance tests. Review the diff and test results. Reclassify failures as debugging before retrying.');
   if (host === 'codex' && !options.available) lines.push('Account catalog unavailable. Check these suggestions in /model.');
   for (const key of keys) {
     const result = select(host, key, options);
-    const fallback = result && result !== picks[key][host] ? ' (fallback)' : '';
+    const fallback = result && result !== preset(key, options.eco)[host] ? ' (fallback)' : '';
     lines.push(picks[key].task + ' — ' + (result || 'no compatible preset') + fallback);
   }
   return lines.join('\n');

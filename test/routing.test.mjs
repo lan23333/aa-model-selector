@@ -1,8 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { classify, route } from '../plugins/aa-model-selector/scripts/route.mjs';
@@ -76,24 +75,21 @@ test('never replace explicit choices, full history, named profiles or unrelated 
   assert.equal(route({ ...event('spawn_agent', independent), hook_event_name: 'PostToolUse' }, options), undefined);
 });
 
-test('registered command uses the local catalog and leaves malformed input alone', t => {
-  const home = mkdtempSync(join(tmpdir(), 'aa-route-'));
-  t.after(() => rmSync(home, { recursive: true, force: true }));
+test('registered command uses the local catalog and leaves malformed input alone', () => {
+  const fixture = join(root, '../../test/fixtures/catalog');
+  const empty = join(root, '../../test/fixtures/missing');
   const config = JSON.parse(readFileSync(join(root, 'hooks/hooks.json'), 'utf8')).hooks.PreToolUse[0];
   assert.match('spawn_agent', new RegExp(config.matcher));
   assert.match('Agent', new RegExp(config.matcher));
   assert.doesNotMatch('mcp__server__Agent', new RegExp(config.matcher));
   const script = config.hooks[0].command.match(/\/scripts\/([a-z-]+\.mjs)/)[1];
-  const run = input => execFileSync(process.execPath, [join(root, 'scripts', script)], {
-    input, encoding: 'utf8', env: { ...process.env, CODEX_HOME: home },
+  const run = (input, home = empty, AA_ECO = '') => execFileSync(process.execPath, [join(root, 'scripts', script)], {
+    input, encoding: 'utf8', env: { ...process.env, AA_ECO, CODEX_HOME: home },
   });
   assert.equal(run('invalid'), '');
   const request = JSON.stringify(event('spawn_agent', independent));
   assert.equal(run(request), '');
-  writeFileSync(join(home, 'models_cache.json'), JSON.stringify({ models: [
-    { slug: 'gpt-6.3-astra', visibility: 'hide', supported_reasoning_levels: [{ effort: 'high' }] },
-    { slug: 'gpt-6.2-astra', visibility: 'list', supported_reasoning_levels: [{ effort: 'high' }] },
-  ] }));
-  assert.deepEqual(JSON.parse(run(request)).hookSpecificOutput.updatedInput,
+  assert.equal(JSON.parse(run(request, fixture, '1')).hookSpecificOutput.updatedInput.model, 'gpt-6.2-sol');
+  assert.deepEqual(JSON.parse(run(request, fixture)).hookSpecificOutput.updatedInput,
     { ...independent, model: 'gpt-6.2-astra', reasoning_effort: 'high' });
 });

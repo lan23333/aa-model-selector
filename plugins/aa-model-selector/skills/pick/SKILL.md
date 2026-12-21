@@ -9,6 +9,8 @@ Use the user's requested platform or the current host. Use the Codex column for 
 
 Before an authorized subagent launch, classify that specific assignment using the session table or [presets](../../data/picks.json). Apply its model and effort directly when supported. For independent Codex tasks supply a self-contained message, `fork_turns="none"` where available, `model` and `reasoning_effort`. For a Claude non-fork Agent use `model` and `effort`. Keep full-history forks, explicit choices and custom profiles intact. No manual command or extra model call is needed.
 
+When Eco is enabled, keep planning and final review in the main chat. Give authorized implementers a scoped plan and acceptance tests. Check their diff and test results. Use the current session table or apply [Eco overrides](../../data/eco.json) over the base presets. The picker reads `AA_ECO=1` and supports `--eco` for one-off recommendations.
+
 ## Manual recommendations
 
 1. Match the work to a task in [the presets](../../data/picks.json). Distinguish routine coding, complex implementation, an unknown failure, an architectural decision and a previously unresolved problem. Reserve max on Codex for difficult tasks after a failed attempt.

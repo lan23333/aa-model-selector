@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -34,14 +33,29 @@ test('the seven ChatGPT presets match the requested efforts', () => {
 
 test('presets have a benchmark row and a non-Fable path', () => {
   for (const host of ['codex', 'claude']) {
-    const data = readFileSync(join(root, 'data', 'aa-' + host + '-2026-12-14.md'), 'utf8').toLowerCase();
-    for (const key of Object.keys(picks)) {
-      const pick = select(host, key);
+    const data = readFileSync(join(root, 'data', 'aa-' + host + '-2026-12-21.md'), 'utf8').toLowerCase();
+    for (const eco of [false, true]) for (const key of Object.keys(picks)) {
+      const pick = select(host, key, { eco });
       assert.ok(data.includes('|' + pick + '|'), pick);
-      const alternate = select(host, key, { noFable: true });
+      const alternate = select(host, key, { eco, noFable: true });
       assert.ok(!alternate.includes('fable') && data.includes('|' + alternate + '|'));
     }
   }
+});
+
+test('Eco picker and hooks share presets and preserve non-Fable overrides', () => {
+  const run = (...args) => execFileSync(process.execPath, [join(root, 'scripts/pick.mjs'), ...args], {
+    encoding: 'utf8', env: { ...process.env, AA_ECO: '0', CODEX_HOME: join(root, '../../test/fixtures/missing') },
+  });
+  assert.match(run('claude', 'code'), /opus medium/);
+  assert.match(run('claude', 'code', '--eco'), /haiku xhigh/);
+  const implementation = run('claude', '--eco', 'implement', '--no-fable');
+  assert.match(implementation, /opus medium/);
+  assert.doesNotMatch(implementation, /fallback/);
+  assert.match(run('claude', 'debug', '--eco', '--no-fable'), /opus high .*fallback/);
+  assert.match(run('codex', 'script', '--eco'), /gpt-6.1-terra medium/);
+  assert.match(run('codex', 'code', '--eco'), /gpt-6.2-sol medium/);
+  assert.match(run('codex', 'implement', '--eco'), /gpt-6.3-astra medium/);
 });
 
 test('unsupported effort and missing models yield an explicit fallback or no preset', () => {
@@ -52,24 +66,21 @@ test('unsupported effort and missing models yield an explicit fallback or no pre
   assert.throws(() => select('codex', 'constructor'), /Unknown task/);
 });
 
-test('session hook isolates providers, filters hidden models and respects existing Claude rules', t => {
-  const dir = mkdtempSync(join(tmpdir(), 'aa-selector-'));
-  t.after(() => rmSync(dir, { recursive: true, force: true }));
-  const run = (host) => execFileSync(process.execPath, [join(root, 'scripts/start.mjs')], {
-    encoding: 'utf8', env: { ...process.env, CODEX_HOME: dir, CLAUDE_CONFIG_DIR: dir, AA_NO_FABLE: '',
+test('session hook isolates providers, filters hidden models and respects existing Claude rules', () => {
+  const fixture = join(root, '../../test/fixtures/catalog');
+  const empty = join(root, '../../test/fixtures/missing');
+  const run = (host, dir = empty, AA_ECO = '') => execFileSync(process.execPath, [join(root, 'scripts/start.mjs')], {
+    encoding: 'utf8', env: { ...process.env, AA_ECO, CODEX_HOME: dir, CLAUDE_CONFIG_DIR: dir, AA_NO_FABLE: '',
       PLUGIN_ROOT: host === 'codex' ? root : '' }
   });
+  assert.match(run('claude', fixture, '1'), /haiku xhigh/);
   assert.match(run('claude'), /opus medium/);
-  writeFileSync(join(dir, 'CLAUDE.md'), '<!-- model-picks: short form -->');
-  const existing = run('claude');
+  const existing = run('claude', fixture);
   assert.match(existing, /before each independently authorized subagent launch/);
   assert.doesNotMatch(existing, /opus medium/);
   assert.match(run('codex'), /fork_turns="none"/);
   assert.match(run('codex'), /catalog unavailable/);
-  writeFileSync(join(dir, 'models_cache.json'), JSON.stringify({ models:
-    ['gpt-6.3-astra', 'gpt-6.2-sol'].map((slug, i) => ({ slug, visibility: i ? 'list' : 'hide',
-      supported_reasoning_levels: [{ effort: 'medium' }] })) }));
-  const output = run('codex');
+  const output = run('codex', fixture);
   assert.match(output, /gpt-6.2-sol medium/);
-  assert.doesNotMatch(output, /astra|opus/);
+  assert.doesNotMatch(output, /6\.3-astra|opus/);
 });

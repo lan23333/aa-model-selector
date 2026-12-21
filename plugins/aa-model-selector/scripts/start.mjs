@@ -17,7 +17,8 @@ if (host === 'codex') {
 } else {
   console.log('For new non-fork Agent calls use model and effort. Preserve existing sessions and custom agent settings.');
 }
+const eco = process.env.AA_ECO === '1';
 const noFable = host === 'claude' && process.env.AA_NO_FABLE === '1';
-if (host === 'codex' || noFable || !hasClaudePicks()) {
-  console.log(recommendations(host, { available: host === 'codex' ? catalog() : null, noFable }));
+if (host === 'codex' || eco || noFable || !hasClaudePicks()) {
+  console.log(recommendations(host, { available: host === 'codex' ? catalog() : null, noFable, eco }));
 }
