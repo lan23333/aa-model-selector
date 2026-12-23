@@ -28,7 +28,7 @@ For example, ask the main chat to use one independent agent to find all referenc
 | Diagnose a flaky test | GPT-6.3 Astra high | Fable low |
 | Review system architecture | GPT-6.3 Astra xhigh | Fable high |
 
-The main chat classifies the assignment before dispatch. A local pre-launch hook fills omitted settings for recognized English and Chinese tasks. Explicit choices, custom profiles and full-history forks keep their settings. See [how routing works](plugins/aa-model-selector/README.md) for limits.
+The parent runs [the mandatory AA check](plugins/aa-model-selector/README.md#dispatch-and-reuse) for every assignment, including retries and follow-ups. Reuse requires host confirmation of both model and effort. Otherwise the parent starts a fresh independent agent or handles the work locally. A local pre-launch hook fills omitted settings for recognized English and Chinese tasks. Explicit choices, custom profiles and full-history forks keep their settings. See [how routing works](plugins/aa-model-selector/README.md) for limits.
 
 ## Install from GitHub
 

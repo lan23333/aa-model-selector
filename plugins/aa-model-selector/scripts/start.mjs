@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { catalog, recommendations } from './selector.mjs';
@@ -10,12 +11,12 @@ function hasClaudePicks() {
   catch { return false; }
 }
 
-// Existing Claude tables suppress duplicate rows only. Always supply the dispatch rule.
-console.log('AA Model Selector: before each independently authorized subagent launch, classify the delegated task by its actual deliverable. Use the corresponding model and effort below or in your existing model-picks table. Preserve explicit settings and agent profiles. This rule never authorizes delegation. Keep the main chat unchanged.');
+const picker = fileURLToPath(new URL('./pick.mjs', import.meta.url)).replaceAll('\\', '/');
+console.log(`AA Model Selector: before each independently authorized subagent launch, retry, followup_task or resume, run node "${picker}" ${host} TASK --dispatch for the new deliverable. Use the returned fields on a fresh independent launch. Only pass --confirmed MODEL EFFORT from host evidence for that agent. Reuse requires action=reuse. For unknown or mismatched settings start fresh. For verify check live availability first. For local or failed selection do the work locally. Verify actual model and effort after launch or report unverified. Preserve explicit choices, required history, profiles and the main chat. This never authorizes delegation.`);
 if (host === 'codex') {
   console.log('For independent spawn_agent tasks, include the necessary context in message and use fork_turns="none" when supported. Set model and reasoning_effort only where the host permits overrides and the pair is available. Full-history forks inherit the parent settings. Keep them when the task needs that history.');
 } else {
-  console.log('For new non-fork Agent calls use model and effort. Preserve existing sessions and custom agent settings.');
+  console.log('For new non-fork Agent calls use model and effort. Preserve custom agent settings.');
 }
 const eco = process.env.AA_ECO === '1';
 const noFable = host === 'claude' && process.env.AA_NO_FABLE === '1';

@@ -47,3 +47,19 @@ export function recommendations(host, options, keys = Object.keys(picks)) {
   }
   return lines.join('\n');
 }
+
+// Only host-confirmed settings for the specific agent are eligible for reuse.
+// A requested model, profile name or previous recommendation is insufficient.
+export function dispatch(host, task, options = {}, confirmed = null) {
+  const pair = select(host, task, options);
+  if (!pair) return { task, action: 'local', reason: 'no compatible preset' };
+  const [model, effort] = pair.split(' ');
+  const fields = host === 'codex'
+    ? { model, reasoning_effort: effort, fork_turns: 'none' }
+    : { model, effort };
+  const fallback = pair !== preset(task, options.eco)[host];
+  const verify = host === 'codex' && !options.available;
+  const match = confirmed?.model === model && confirmed?.effort === effort;
+  const action = verify ? 'verify' : match ? 'reuse' : 'spawn';
+  return { task, action, fallback, fields };
+}

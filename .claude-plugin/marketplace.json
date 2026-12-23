@@ -9,7 +9,7 @@
       "name": "aa-model-selector",
       "source": "./plugins/aa-model-selector",
       "description": "Automatically choose subagent models and reasoning effort using task-specific Artificial Analysis presets.",
-      "version": "1.3.0"
+      "version": "1.4.0"
     }
   ]
 }

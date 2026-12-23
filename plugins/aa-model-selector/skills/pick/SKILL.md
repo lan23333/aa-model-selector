@@ -7,7 +7,14 @@ description: Choose a Claude Code or ChatGPT/Codex subagent model and reasoning 
 
 Use the user's requested platform or the current host. Use the Codex column for ChatGPT Work. Respect explicit choices. This skill does not switch the main chat, change user configuration, or authorize delegation.
 
-Before an authorized subagent launch, classify that specific assignment using the session table or [presets](../../data/picks.json). Apply its model and effort directly when supported. For independent Codex tasks supply a self-contained message, `fork_turns="none"` where available, `model` and `reasoning_effort`. For a Claude non-fork Agent use `model` and `effort`. Keep full-history forks, explicit choices and custom profiles intact. No manual command or extra model call is needed.
+## Required dispatch check
+
+Before **every** independently authorized assignment, including file edits, reviews, retries, nested assignments, `followup_task` and Claude resumes, classify the current deliverable using [task keys](../../data/picks.json). Run `node "<plugin root>/scripts/pick.mjs" codex TASK --dispatch` or substitute `claude`. Run this separately for each assignment. Never rely on the last lookup, a role name or an idle agent.
+
+1. Default to a fresh, self-contained independent assignment. Pass all returned `fields` when supported. Codex uses `fork_turns="none"`, `model` and `reasoning_effort`. Claude uses `model` and `effort`.
+2. For potential reuse, supply `--confirmed MODEL EFFORT` only with host evidence for that exact agent. Require `action=reuse` and suitable context. Missing evidence, a changed task requiring another pair or an independence requirement means start fresh. Never send the new work first and check later.
+3. For `verify`, confirm availability and supported effort against the live model list before a fresh launch. For `local`, failed lookup, or no permitted compatible pair, keep the task in the parent. Respect user-selected settings, mandatory profiles and required full-history forks. Explain any override or fallback. Never silently substitute inheritance.
+4. Check the host result after launch. Track task, requested pair and confirmed pair separately. If runtime settings are unavailable, report them as unverified and do not reuse that agent. A recommendation or submitted request alone cannot confirm execution.
 
 When Eco is enabled, keep planning and final review in the main chat. Give authorized implementers a scoped plan and acceptance tests. Check their diff and test results. Use the current session table or apply [Eco overrides](../../data/eco.json) over the base presets. The picker reads `AA_ECO=1` and supports `--eco` for one-off recommendations.
 
